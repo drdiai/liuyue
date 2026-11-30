@@ -1,0 +1,51 @@
+{
+  "profile_id": "course-review-configurable-v1",
+  "label": "精品课程可配置示例量表",
+  "provenance": {
+    "weight_source": "通用工作台示例，非统一官方标准",
+    "authority_note": "正式使用前核实本批规则及采用范围。"
+  },
+  "reuse_policy": "本批正式通知、评分表与明确用户要求优先。未提供量表时不得冒充正式得分。",
+  "criteria": [
+    {
+      "dimension": "申报表",
+      "max_score": 10
+    },
+    {
+      "dimension": "课程纲要",
+      "max_score": 30
+    },
+    {
+      "dimension": "教学活动设计",
+      "max_score": 20
+    },
+    {
+      "dimension": "课程实施成效",
+      "max_score": 20
+    },
+    {
+      "dimension": "课程资源",
+      "max_score": 20
+    }
+  ],
+  "qualification_rules": [],
+  "qualification_rule_example": {
+    "rule_id": "school-textbook",
+    "statement": "校本教材一票否决",
+    "enabled": false,
+    "automatic_keyword_rejection": false,
+    "note": "仅在本批规则列明时加入qualification_rules，记录来源和适用范围。"
+  },
+  "aigc": {
+    "requirement_confirmed_for_new_batch": false,
+    "required_provider": null,
+    "threshold_percent": null,
+    "original_version_alternative_allowed": null
+  },
+  "scoring_policy": {
+    "subweights_are_official": false,
+    "avoid_duplicate_deductions": true,
+    "no_new_mandatory_evidence_without_rule": true,
+    "qualification_separate_from_score": true
+  }
+}

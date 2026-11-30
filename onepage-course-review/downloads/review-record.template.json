@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "project": {"id": null, "subcourse_id": null, "title": null, "school": null, "grade_band": null, "version": null},
+  "profile_id": "course-review-configurable-v1",
+  "rules_applicability": {"confirmed": false, "source": null, "note": null},
+  "eligibility": {"status": "待核查", "grounds": [], "note": null},
+  "coverage": {"reviewed": [], "unreviewed": [], "ocr_gaps": [], "boundary_note": null},
+  "evidence": [],
+  "strengths": [],
+  "scoring_requested": true,
+  "scores": [
+    {"dimension": "申报表", "max_score": 10, "score": null, "evidence_ids": [], "deductions": []},
+    {"dimension": "课程纲要", "max_score": 30, "score": null, "evidence_ids": [], "deductions": []},
+    {"dimension": "教学活动设计", "max_score": 20, "score": null, "evidence_ids": [], "deductions": []},
+    {"dimension": "课程实施成效", "max_score": 20, "score": null, "evidence_ids": [], "deductions": []},
+    {"dimension": "课程资源", "max_score": 20, "score": null, "evidence_ids": [], "deductions": []}
+  ],
+  "total": null,
+  "improvements": [],
+  "decision": {"final_pass": null, "recommendation": null, "diagnostic_score_only": false}
+}

@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "release_date": "2026-11-30",
+  "public_package": "premium-course-review-v1.0.0.zip",
+  "zip_sha256": "a5fa8976fd586f7a871c6a35845430162c95782ef2307a665b6bb2976f0216f9",
+  "files": [
+    {
+      "file": "agents/openai.yaml",
+      "sha256": "6ef05f1f7d578933357e034ce4e1697cda41f8f1bcffa4269b2e166361b5f85d"
+    },
+    {
+      "file": "assets/default-profile.json",
+      "sha256": "042509dedd5cde245f5273717fa80e5c2eb6e71abe27f3ee85cdedc633af26d8"
+    },
+    {
+      "file": "assets/review-record.template.json",
+      "sha256": "5f401071961ff8dcfb58393ddbe3a6570a3c9f177465941843fe0f12e2ba2176"
+    },
+    {
+      "file": "references/evidence-protocol.md",
+      "sha256": "47f30549ff972c90f1e84e1abf2e546d6cf430598e9af8ff30af5e439f6f9a6e"
+    },
+    {
+      "file": "references/improve-method.md",
+      "sha256": "2f4546a3c8d0c23728fd9dcb55eed4c9116e9b1af9d06835c53db18f2c66c1c8"
+    },
+    {
+      "file": "references/precedents.md",
+      "sha256": "191c99ce6b0a6507cdee3e4d12ac9bb8950ce85e7b53c12358eb989d1152fcb3"
+    },
+    {
+      "file": "references/review-method.md",
+      "sha256": "122cd75672727d34957293fec7aab8268264198c0f723deeeb34f2e49c215d46"
+    },
+    {
+      "file": "references/tools.md",
+      "sha256": "965d6da374b3ef9cf7d74539ef9b5eee670285ed1bf185f3e1f3e3564f9e419e"
+    },
+    {
+      "file": "scripts/course_tools.py",
+      "sha256": "2f6a9cde97aae47a3a47ecc7957d05d9e4bb6c150e9f27a9a6ef7ae3c2ff2c0e"
+    },
+    {
+      "file": "SKILL.md",
+      "sha256": "a781ec4593a311d40fb3f5e24e55fc5fde56b8e61aaf07b7183c91d21646080a"
+    }
+  ],
+  "private_review_records_included": false
+}
