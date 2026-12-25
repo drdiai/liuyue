@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>专题01 分数及其应用</title>
+<style>
+html { font-size: 32px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  font-family: "Microsoft YaHei", "PingFang SC", "SimHei", sans-serif;
+  background: #F4F8FD; color: #1A365D;
+  user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; touch-action: manipulation;
+}
+#app { width: 1920px; height: 1080px; position: relative; }
+.slide {
+  position: absolute; inset: 0;
+  display: none; flex-direction: column; justify-content: center;
+  padding: 88px 120px 176px; overflow: hidden;
+}
+.slide.active { display: flex; }
+h1 { font-size: 2rem; line-height: 1.25; color: #2B6CB0; font-weight: 800; margin-bottom: 1.1rem; }
+.cover { align-items: center; text-align: center; }
+.cover h1 { font-size: 2.5rem; color: #1A365D; margin-bottom: 2rem; }
+.content { display: flex; flex-direction: column; gap: 0.9rem; max-width: 1680px; }
+.line { font-size: 1.25rem; line-height: 1.5; }
+.line.big { font-size: 1.5rem; color: #2B6CB0; font-weight: 700; }
+.analysis { gap: 0.6rem; }
+.analysis .line { font-size: 1rem; line-height: 1.45; }
+.analysis .answer-line { font-size: 1.35rem; }
+.formula {
+  background: #EEF2FF; border: 2px dashed #B9C6EE; border-radius: 16px;
+  padding: 0.9rem 1.6rem; font-size: 1.5rem; font-weight: 800;
+  color: #2B6CB0; text-align: center; line-height: 1.45;
+}
+.warn-box {
+  background: #FFF8E6; border-left: 8px solid #FFD166; border-radius: 12px;
+  padding: 0.9rem 1.5rem; font-size: 1.15rem; line-height: 1.5; color: #5C4100;
+}
+.bad-box {
+  background: #FFF1F0; border-left: 8px solid #FF5B5B; border-radius: 12px;
+  padding: 0.9rem 1.5rem; font-size: 1.2rem; line-height: 1.5; color: #B83232;
+}
+.good-box {
+  background: #E9FAF7; border-left: 8px solid #4FD1C5; border-radius: 12px;
+  padding: 0.9rem 1.5rem; font-size: 1.2rem; line-height: 1.5; color: #0F766E;
+}
+.answer-line {
+  background: #FFF8E6; border-radius: 12px; padding: 0.8rem 1.5rem;
+  font-size: 1.5rem; font-weight: 800; color: #8A6100;
+}
+.opts { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; font-size: 1.25rem; line-height: 1.4; }
+.opts-stack { display: flex; flex-direction: column; gap: 0.9rem; font-size: 1.25rem; line-height: 1.4; }
+.opt { display: inline-flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.opt img { max-height: 280px; max-width: 380px; border: 1px solid #E2E8F2; border-radius: 8px; }
+.fig img { max-height: 300px; max-width: 1520px; display: block; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.1rem; line-height: 1.05; }
+.frac span:first-child { border-bottom: 2px solid currentColor; padding: 0 0.15rem; }
+.frac span:last-child { padding: 0 0.15rem; }
+.actions { display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
+button {
+  min-height: 3rem; min-width: 4rem;
+  font-size: 1.05rem; line-height: 1.3;
+  padding: 0.6rem 1.4rem;
+  border: none; border-radius: 16px;
+  background: #2B6CB0; color: #FFFFFF;
+  font-family: inherit; font-weight: 700; cursor: pointer;
+  touch-action: manipulation;
+}
+button:active { transform: scale(0.97); background: #1E4E8C; }
+.btn-secondary { background: #56C2B6; color: #103A36; }
+.gold-btn { background: #D99B12; color: #FFFFFF; }
+.toolbar {
+  position: fixed; right: 40px; bottom: 28px;
+  display: flex; align-items: center; gap: 1rem; z-index: 20;
+}
+.page-num { font-size: 0.9rem; color: #2B6CB0; font-weight: 700; }
+.teacher-note-drawer {
+  position: fixed; left: 0; bottom: 0; width: 100%; max-height: 70%;
+  background: #1A365D; color: #FFFFFF;
+  padding: 24px 40px; font-size: 0.9rem; line-height: 1.6;
+  display: none; overflow-y: auto; z-index: 30;
+}
+.teacher-note-drawer.open { display: block; }
+.teacher-note-drawer table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.teacher-note-drawer th, .teacher-note-drawer td { border: 1px solid #4A6A9A; padding: 8px 12px; text-align: left; }
+.teacher-note-drawer th { background: #2B6CB0; }
+.teacher-note-drawer strong { color: #FFD166; }
+
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="slide cover" data-title="专题01 分数及其应用">
+    <h1>专题01 分数及其应用</h1>
+    <div class="actions"><button type="button" class="in-slide-btn">开始</button></div>
+  </section>
+  <section class="slide" data-title="先找准单位&quot;1&quot;">
+    <h1>先找准单位"1"</h1>
+    <div class="content">
+      <div class="line big">已知用乘法、未知用除法</div>
+    </div>
+  </section>
+  <section class="slide" data-title="知识点 1 · 分数平均分">
+    <h1>知识点 1 · 分数平均分</h1>
+    <div class="content">
+      <div class="line">把一个分数平均分成 n 份，求每份是多少，用<b>除法</b>；每份就是这个分数的 <span class="frac"><span>1</span><span>n</span></span>。</div>
+      <div class="line">看图判断时，要先看清"被平均分的对象"是哪一个量。</div>
+      <div class="formula">每份 = 总量 ÷ 份数 = 总量 × <span class="frac"><span>1</span><span>份数</span></span></div>
+    </div>
+  </section>
+  <section class="slide" data-title="特别提醒">
+    <h1>特别提醒</h1>
+    <div class="content">
+      <div class="warn-box"><span class="frac"><span>6</span><span>7</span></span> ÷ 3 分的是"6 个 <span class="frac"><span>1</span><span>7</span></span>"，不是把单位"1"分成 3 份。<br>锯木头：<b>锯的次数 = 段数 − 1</b>，时间要按"次数"平均分。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="知识点 2 · 分数除法与大小比较">
+    <h1>知识点 2 · 分数除法与大小比较</h1>
+    <div class="content">
+      <div class="line">除以一个不为 0 的数，等于<b>乘这个数的倒数</b>。</div>
+      <div class="line">比较 a÷b 与 a 的大小（a&gt;0），只需看<b>除数 b 与 1 的关系</b>；也可用赋值法（令 a=1）快速验证。</div>
+      <div class="formula">b &lt; 1 → a÷b &gt; a　｜　b = 1 → a÷b = a　｜　b &gt; 1 → a÷b &lt; a</div>
+    </div>
+  </section>
+  <section class="slide" data-title="特别提醒">
+    <h1>特别提醒</h1>
+    <div class="content">
+      <div class="warn-box">归一问题先求"每 1 个单位"：速度 = 路程 ÷ 时间，再乘所求时间；数轴题先算出准确结果再看落在哪一段。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="知识点 3 · 已知一个数的几分之几，求这个数">
+    <h1>知识点 3 · 已知一个数的几分之几，求这个数</h1>
+    <div class="content">
+      <div class="line">单位"1"<b>未知</b>，已知它的几分之几对应的具体量，求单位"1"用<b>除法</b>。</div>
+      <div class="line">数量关系：单位"1" × 分率 = 对应量；所以 对应量 ÷ 分率 = 单位"1"。</div>
+      <div class="formula">单位"1" = 对应量 ÷ 对应分率</div>
+    </div>
+  </section>
+  <section class="slide" data-title="特别提醒">
+    <h1>特别提醒</h1>
+    <div class="content">
+      <div class="warn-box">"A 是 B 的几分之几"中 <b>B 是单位"1"</b>；"A 是 B 的几分之几，又是 C 的几分之几"要分清两个不同的单位"1"。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="知识点 4 · 连续求一个数的几分之几">
+    <h1>知识点 4 · 连续求一个数的几分之几</h1>
+    <div class="content">
+      <div class="line">每个分率都依附于<b>那一步自己的单位"1"</b>，单位"1"会随题意逐层转移。</div>
+      <div class="line">求最终的量，只需要把初始量依次乘上各步分率。</div>
+      <div class="formula">最终量 = 初始量 × 分率₁ × 分率₂ × …</div>
+    </div>
+  </section>
+  <section class="slide" data-title="特别提醒">
+    <h1>特别提醒</h1>
+    <div class="content">
+      <div class="warn-box">五年级是四年级的 <span class="frac"><span>5</span><span>6</span></span>、六年级是五年级的 <span class="frac"><span>7</span><span>5</span></span>：两个分率单位"1"不同，必须<b>相乘</b>合成 <span class="frac"><span>7</span><span>6</span></span>，不能相加。弹跳问题连续乘 n 次。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="知识点 5 · 分数乘除混合运算的应用">
+    <h1>知识点 5 · 分数乘除混合运算的应用</h1>
+    <div class="content">
+      <div class="line">先明确"总量 → 单位量"还是"单位量 → 总量"，再决定除还是乘。</div>
+      <div class="line">带单位的"多 <span class="frac"><span>1</span><span>2</span></span> 米"是<b>具体量，用加法</b>；不带单位的"多 <span class="frac"><span>1</span><span>2</span></span>"是<b>分率，用乘法</b>。</div>
+      <div class="formula">单位量 = 总量 ÷ 对应总量　→　所求量 = 单位量 × 所求单位数</div>
+    </div>
+  </section>
+  <section class="slide" data-title="特别提醒">
+    <h1>特别提醒</h1>
+    <div class="content">
+      <div class="warn-box">装袋问题分两步：先算"已装质量 = 总质量 × 已装分率"，再除以"每袋质量"。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="知识点 6 · 分数混合运算与简算">
+    <h1>知识点 6 · 分数混合运算与简算</h1>
+    <div class="content">
+      <div class="line">先把除法统一<b>转化为乘倒数</b>，再从左到右计算，能约分先约分。</div>
+      <div class="line">有括号先算括号；看到相同因数，优先用乘法分配律。</div>
+      <div class="formula">a×c + b×c = (a + b)×c　｜　a÷b÷c = a × <span class="frac"><span>1</span><span>b</span></span> × <span class="frac"><span>1</span><span>c</span></span></div>
+    </div>
+  </section>
+  <section class="slide" data-title="特别提醒">
+    <h1>特别提醒</h1>
+    <div class="content">
+      <div class="warn-box">"能简算的要简算"通常暗藏三类信号：① 有公因数；② 分率和正好凑整 1；③ 连乘可先约分。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="知识点 7 · 求比一个数多（少）几分之几是多少">
+    <h1>知识点 7 · 求比一个数多（少）几分之几是多少</h1>
+    <div class="content">
+      <div class="line">先找"比"字后面的量，它就是<b>单位"1"</b>。</div>
+      <div class="line">把"多（少）几分之几"转成"是单位'1'的几分之几"，再乘单位"1"。</div>
+      <div class="formula">比较量 = 单位"1" × (1 ± 几分之几)</div>
+    </div>
+  </section>
+  <section class="slide" data-title="特别提醒">
+    <h1>特别提醒</h1>
+    <div class="content">
+      <div class="warn-box">先提价 <span class="frac"><span>1</span><span>5</span></span> 再降价 <span class="frac"><span>1</span><span>5</span></span>：两次单位"1"不同，现价＝原价 × <span class="frac"><span>6</span><span>5</span></span> × <span class="frac"><span>4</span><span>5</span></span> = 原价 × <span class="frac"><span>24</span><span>25</span></span>，<b>低于原价</b>。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="知识点 8 · 已知总量及分率，求另一部分量">
+    <h1>知识点 8 · 已知总量及分率，求另一部分量</h1>
+    <div class="content">
+      <div class="line">若各次分率的单位"1"都是<b>总量</b>，可直接用 1 依次减去，再乘总量。</div>
+      <div class="line">若分率参照的单位"1"不同，需先算出已知的具体量，再一步步<b>倒推</b>。</div>
+      <div class="formula">剩余量 = 总量 × (1 − 分率₁ − 分率₂ − …)</div>
+    </div>
+  </section>
+  <section class="slide" data-title="特别提醒">
+    <h1>特别提醒</h1>
+    <div class="content">
+      <div class="warn-box">粮仓逆推顺序：甲仓原有 × 甲剩余分率 → ÷ 倍数得乙仓剩下 → ÷ 乙仓剩余分率得乙仓原有。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="① 锯木头：把&quot;段数&quot;当成&quot;锯的次数&quot;">
+    <h1>① 锯木头：把"段数"当成"锯的次数"</h1>
+    <div class="content">
+      <div class="bad-box">✗ 错：锯 3 段用 <span class="frac"><span>5</span><span>3</span></span> 分 → 每锯 1 段用 <span class="frac"><span>5</span><span>3</span></span>÷3，再 ×9</div>
+      <div class="good-box">✓ 对：锯 3 段只锯 2 次，每次 <span class="frac"><span>5</span><span>3</span></span>÷2=<span class="frac"><span>5</span><span>6</span></span> 分；锯 9 段需 8 次，8×<span class="frac"><span>5</span><span>6</span></span>=<span class="frac"><span>20</span><span>3</span></span> 分（题 2）</div>
+    </div>
+  </section>
+  <section class="slide" data-title="② 平均分的是&quot;哪个量&quot;">
+    <h1>② 平均分的是"哪个量"</h1>
+    <div class="content">
+      <div class="bad-box">✗ 错：<span class="frac"><span>6</span><span>7</span></span>÷3 理解成把单位"1"平均分成 3 份</div>
+      <div class="good-box">✓ 对：把 <span class="frac"><span>6</span><span>7</span></span>（6 个 <span class="frac"><span>1</span><span>7</span></span>）平均分成 3 份，每份 2 个 <span class="frac"><span>1</span><span>7</span></span>，即 <span class="frac"><span>2</span><span>7</span></span>（题 1）</div>
+    </div>
+  </section>
+  <section class="slide" data-title="③ &quot;是……的&quot;与&quot;比……多/少&quot;混淆单位&quot;1&quot;">
+    <h1>③ "是……的"与"比……多/少"混淆单位"1"</h1>
+    <div class="content">
+      <div class="bad-box">✗ 错：第一天占总量 <span class="frac"><span>2</span><span>5</span></span>、又是第二天的 <span class="frac"><span>8</span><span>7</span></span>，就用 <span class="frac"><span>2</span><span>5</span></span>×<span class="frac"><span>8</span><span>7</span></span></div>
+      <div class="good-box">✓ 对：单位"1"是第二天，已知"第二天的 <span class="frac"><span>8</span><span>7</span></span> = 总量的 <span class="frac"><span>2</span><span>5</span></span>"，用除法 <span class="frac"><span>2</span><span>5</span></span>÷<span class="frac"><span>8</span><span>7</span></span>=<span class="frac"><span>7</span><span>20</span></span>（题 7）</div>
+    </div>
+  </section>
+  <section class="slide" data-title="④ &quot;多 12 米&quot;和&quot;多 12&quot;不是一回事">
+    <h1>④ "多 <span class="frac"><span>1</span><span>2</span></span> 米"和"多 <span class="frac"><span>1</span><span>2</span></span>"不是一回事</h1>
+    <div class="content">
+      <div class="bad-box">✗ 错：比 30 米多 <span class="frac"><span>1</span><span>2</span></span> 米 → 30×(1+<span class="frac"><span>1</span><span>2</span></span>)=45 米</div>
+      <div class="good-box">✓ 对：带单位"米"是具体数量，直接加：30+<span class="frac"><span>1</span><span>2</span></span>=30<span class="frac"><span>1</span><span>2</span></span> 米（题 13）</div>
+    </div>
+  </section>
+  <section class="slide" data-title="⑤ 先提价再降价，误以为&quot;回到原价&quot;">
+    <h1>⑤ 先提价再降价，误以为"回到原价"</h1>
+    <div class="content">
+      <div class="bad-box">✗ 错：提价 <span class="frac"><span>1</span><span>5</span></span> 再降价 <span class="frac"><span>1</span><span>5</span></span>，价格不变，仍是 250 元</div>
+      <div class="good-box">✓ 对：250×(1+<span class="frac"><span>1</span><span>5</span></span>)=300，再以 300 为单位"1"：300×(1−<span class="frac"><span>1</span><span>5</span></span>)=240 元（题 19）</div>
+    </div>
+  </section>
+  <section class="slide" data-title="⑥ 连续分率把不同单位&quot;1&quot;直接相加减">
+    <h1>⑥ 连续分率把不同单位"1"直接相加减</h1>
+    <div class="content">
+      <div class="bad-box">✗ 错：五年级是四年级的 <span class="frac"><span>5</span><span>6</span></span>、六年级是五年级的 <span class="frac"><span>7</span><span>5</span></span>，误算成 <span class="frac"><span>5</span><span>6</span></span>+<span class="frac"><span>7</span><span>5</span></span></div>
+      <div class="good-box">✓ 对：两个分率单位"1"不同，必须相乘合成：<span class="frac"><span>5</span><span>6</span></span>×<span class="frac"><span>7</span><span>5</span></span>=<span class="frac"><span>7</span><span>6</span></span>，24×<span class="frac"><span>7</span><span>6</span></span>=28 枚（题 11）</div>
+    </div>
+  </section>
+  <section class="slide" data-title="⑦ 计算：忘变倒数、忘约分、分配律漏项">
+    <h1>⑦ 计算：忘变倒数、忘约分、分配律漏项</h1>
+    <div class="content">
+      <div class="bad-box">✗ 错：<span class="frac"><span>3</span><span>4</span></span>÷<span class="frac"><span>9</span><span>16</span></span> 直接分子除分子、分母除分母</div>
+      <div class="good-box">✓ 对：<span class="frac"><span>3</span><span>4</span></span>×<span class="frac"><span>16</span><span>9</span></span>=<span class="frac"><span>4</span><span>3</span></span>；<span class="frac"><span>5</span><span>9</span></span>×<span class="frac"><span>7</span><span>8</span></span>+<span class="frac"><span>4</span><span>9</span></span>×<span class="frac"><span>7</span><span>8</span></span>=(<span class="frac"><span>5</span><span>9</span></span>+<span class="frac"><span>4</span><span>9</span></span>)×<span class="frac"><span>7</span><span>8</span></span>=<span class="frac"><span>7</span><span>8</span></span>（题 15–16）</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 1">
+    <h1>题 1</h1>
+    <div class="content">
+      <div class="line stem">下面四幅图中可以表示 6/7 ÷ 3 的是（　）。</div>
+      <div class="opts"><div class="opt">A．<img src="data:image/png;base64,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" alt="选项A图示"></div><div class="opt">B．<img src="data:image/png;base64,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ZQ1um7YlqLCd64BRoySuhwFj7RYZqUyBS9Q6F8/EjX8tZyxbnG4Q7FxlX1CqUAkrCbhgLAPL9adu2iQxzdiyhVr43zfFuNZLdbdzffxPf5apeB3QNVcZBRcskMN4i1dCgw/buWZNmBBa0YrFcngfjTnGv0lU+Ax8gTJ1HeP9SDUy6H795RmyW9skrnIGCwaXm/G+SzElI4AF644QEwa2kdnhpL1tJ07K/XV0XpNKGiS1X7si94ufke8FQW1XL8t3F8T7a79+9Re44EvEjfoifHY6Pz+Z3x2OKZl/my71FE+s14KiIN8bFOT7C9VX6xLrn/iPgJb/i3whQGUZ638jXwxQkQoa4BLkuvkv/M8lS+FiarEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieLEthYvJJch1U+FieKmyFC4mlyDXzS644EvE/wmignxvAEuQ7y/I9wYF+f7o/wGpN/6pVWZWdgAAAABJRU5ErkJggg==" alt="选项B图示"></div><div class="opt">C．<img src="data:image/png;base64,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" alt="选项C图示"></div><div class="opt">D．<img src="data:image/png;base64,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" alt="选项D图示"></div></div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 1">
+    <h1>题 1</h1>
+    <div class="content">
+      <div class="answer-line">答案：A</div>
+      <div class="line">6/7÷3 表示把 6/7（6 个 1/7）平均分成 3 份，每份是 2 个 1/7，即 2/7。</div>
+      <div class="line">A：整条线段看作单位“1”，先平均分成 7 份取 6 份得 6/7，再把这 6 份每 2 段分成 1 份（即平均分成 3 份），可表示 6/7÷3。</div>
+      <div class="line">B 表示 2/3×2/5=4/15；C 表示 6/7÷2；D 表示 6/7÷6，均不符合。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 2">
+    <h1>题 2</h1>
+    <div class="content">
+      <div class="line stem">把一根木头锯成 3 段用 5/3 分钟，锯成 9 段需要（　）分钟。</div>
+      <div class="opts"><div class="opt">A．20/3</div><div class="opt">B．12/5</div><div class="opt">C．5</div><div class="opt">D．45/4</div></div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 2">
+    <h1>题 2</h1>
+    <div class="content">
+      <div class="answer-line">答案：A（20/3 分钟，即 6 又 2/3 分钟）</div>
+      <div class="line">锯成 3 段只需锯 3−1=2 次，每次用时：5/3÷2=5/6（分钟）。</div>
+      <div class="line">锯成 9 段需锯 9−1=8 次，总用时：5/6×8=20/3（分钟）。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 3">
+    <h1>题 3</h1>
+    <div class="content">
+      <div class="line stem">若 a 是非 0 自然数，下面各算式中，计算结果最大的是（　）。</div>
+      <div class="opts"><div class="opt">A．a×3/4</div><div class="opt">B．a÷3/4</div><div class="opt">C．a÷5/9</div><div class="opt">D．3/4÷a</div></div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 3">
+    <h1>题 3</h1>
+    <div class="content">
+      <div class="answer-line">答案：C</div>
+      <div class="line">设 a=1：A=3/4，B=4/3，C=9/5，D=3/4；最大的是 9/5。</div>
+      <div class="line">一般地：除以小于 1 的数商变大，且除数越小商越大；因 5/9 < 3/4，故 a÷5/9 最大。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 4">
+    <h1>题 4</h1>
+    <div class="content">
+      <div class="line stem">中秋节岗岗制作正方体花灯，一盏花灯要用 12 根等长竹条，竹条总长 9/5 米，每根竹条长（　）米。</div>
+      <div class="opts"><div class="opt">A．1/20</div><div class="opt">B．1/15</div><div class="opt">C．1/12</div><div class="opt">D．3/20</div></div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 4">
+    <h1>题 4</h1>
+    <div class="content">
+      <div class="answer-line">答案：D（3/20 米）</div>
+      <div class="line">总长 ÷ 根数：9/5÷12 = 9/5×1/12 = 3/20（米）。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 5">
+    <h1>题 5</h1>
+    <div class="content">
+      <div class="line stem">用直线上一个点表示算式 1 ÷ 2/3 的结果，这个点应该是（　）。</div>
+      <div class="opts"><div class="opt">A．点 A</div><div class="opt">B．点 B</div><div class="opt">C．点 C</div><div class="opt">D．点 D</div></div>
+      <div class="fig"><img src="data:image/png;base64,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" alt="题 5 配图"></div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 5">
+    <h1>题 5</h1>
+    <div class="content">
+      <div class="answer-line">答案：C（点 C）</div>
+      <div class="line">1÷2/3 = 1×3/2 = 3/2 = 1.5。</div>
+      <div class="line">数轴上点 A、B 在 0 与 1 之间，点 D 大于 2，只有点 C 在 1 与 2 之间，故选 C。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 6">
+    <h1>题 6</h1>
+    <div class="content">
+      <div class="line stem">光在空气中 2/3 秒大约能传播 20 万千米。照这样计算，光在空气中 5 秒大约能传播多少万千米？解答这个问题，下面四个算式中，正确的是（　）。</div>
+      <div class="opts"><div class="opt">A．20×2/3×5</div><div class="opt">B．20×2/3÷5</div><div class="opt">C．20÷2/3+5</div><div class="opt">D．20÷2/3×5</div></div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 6">
+    <h1>题 6</h1>
+    <div class="content">
+      <div class="answer-line">答案：D（150 万千米）</div>
+      <div class="line">先求速度（每秒传播）：20÷2/3 = 20×3/2 = 30（万千米/秒）。</div>
+      <div class="line">再求 5 秒路程：30×5 = 150（万千米），综合算式为 20÷2/3×5。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 7">
+    <h1>题 7</h1>
+    <div class="content">
+      <div class="line stem">某运输队接到运送物资的任务，第一天运送了全部物资的 2/5，是第二天运送物资的 8/7，第二天运送了全部物资的（　）。</div>
+      <div class="opts"><div class="opt">A．3/5</div><div class="opt">B．7/10</div><div class="opt">C．7/20</div><div class="opt">D．16/35</div></div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 7">
+    <h1>题 7</h1>
+    <div class="content">
+      <div class="answer-line">答案：C（7/20）</div>
+      <div class="line">"第一天是第二天的 8/7"中，第二天是单位“1”；已知第二天的 8/7 等于总量的 2/5。</div>
+      <div class="line">第二天占总量：2/5÷8/7 = 2/5×7/8 = 7/20。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 8">
+    <h1>题 8</h1>
+    <div class="content">
+      <div class="line stem">五（2）班男生 24 人，是全班人数的 3/5，算式“24 ÷ 3/5 − 24”是求（　）的人数。</div>
+      <div class="opts"><div class="opt">A．女生</div><div class="opt">B．全班</div><div class="opt">C．女生比男生多</div><div class="opt">D．男生比女生多</div></div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 8">
+    <h1>题 8</h1>
+    <div class="content">
+      <div class="answer-line">答案：A（女生，16 人）</div>
+      <div class="line">24÷3/5 = 40（人）求的是全班人数；</div>
+      <div class="line">40−24 = 16（人）是全班减去男生，即女生人数。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 9">
+    <h1>题 9</h1>
+    <div class="content">
+      <div class="line stem">宁江公园有紫荆花 280 棵，风铃花是紫荆花的 3/4，海棠是风铃花的 10/7，海棠有（　）棵。</div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 9">
+    <h1>题 9</h1>
+    <div class="content">
+      <div class="answer-line">答案：300 棵</div>
+      <div class="line">风铃花：280×3/4 = 210（棵）。</div>
+      <div class="line">海棠：210×10/7 = 300（棵）。</div>
+      <div class="line">综合：280×3/4×10/7 = 300（棵）。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 10">
+    <h1>题 10</h1>
+    <div class="content">
+      <div class="line stem">一个球从高处落下，每次接触地面后弹起的高度是前一次下落高度的 2/3，如果这个球从 9 米的高度落下，那么第三次弹起的高度是（　）米。</div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 10">
+    <h1>题 10</h1>
+    <div class="content">
+      <div class="answer-line">答案：8/3 米（即 2 又 2/3 米）</div>
+      <div class="line">第一次弹起：9×2/3 = 6（米）；第二次弹起：6×2/3 = 4（米）；</div>
+      <div class="line">第三次弹起：4×2/3 = 8/3（米）。即 9×(2/3)³ = 8/3 米。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 11">
+    <h1>题 11</h1>
+    <div class="content">
+      <div class="line stem">某小学开展"海丝泉州"世遗研学集章活动，四年级同学共集齐了 24 枚特色纪念章，五年级集齐的枚数是四年级的 5/6，六年级集齐的枚数是五年级的 7/5。六年级集齐了多少枚纪念章？</div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 11">
+    <h1>题 11</h1>
+    <div class="content">
+      <div class="answer-line">答案：28 枚</div>
+      <div class="line">先合成六年级相当于四年级的分率：5/6×7/5 = 7/6（注意两个分率的单位“1”不同，要相乘不能直接相加）。</div>
+      <div class="line">六年级：24×7/6 = 28（枚）。</div>
+      <div class="line">对应算式 24×(5/6×7/5)：先求"六年级集的枚数相当于四年级的几分之几"，再求六年级集齐的枚数。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 12">
+    <h1>题 12</h1>
+    <div class="content">
+      <div class="line stem">一辆小汽车 3/2 km 消耗汽油 3/25 L，照这样计算，行 5km 消耗汽油（　）L，2L 汽油可供小汽车行（　）km。</div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 12">
+    <h1>题 12</h1>
+    <div class="content">
+      <div class="answer-line">答案：2/5（即 0.4）L；25 km</div>
+      <div class="line">每千米耗油：3/25÷3/2 = 2/25（L）；行 5 km：2/25×5 = 2/5（L）=0.4 L。</div>
+      <div class="line">每升汽油可行：3/2÷3/25 = 25/2（km）；2 L 可行：25/2×2 = 25（km）。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 13">
+    <h1>题 13</h1>
+    <div class="content">
+      <div class="line stem">160 千米的 3/8 是（　）千米；（　）吨的 7/8 是 14 吨；比 30 米多 1/2 米是（　）米；（　）千米的 3/5 与 20 千米的 3/4 相等。</div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 13">
+    <h1>题 13</h1>
+    <div class="content">
+      <div class="answer-line">答案：60；16；30 又 1/2（30.5）；25</div>
+      <div class="line">① 160×3/8 = 60（千米）。</div>
+      <div class="line">② 14÷7/8 = 14×8/7 = 16（吨）。</div>
+      <div class="line">③ "+1/2 米"是具体量：30+1/2 = 301/2（米）。</div>
+      <div class="line">④ 20×3/4 = 15（千米）；15÷3/5 = 15×5/3 = 25（千米）。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 14">
+    <h1>题 14</h1>
+    <div class="content">
+      <div class="line stem">超市运回 60 千克松子，导购员将松子装袋出售，每袋装 2/5 千克，已经装完了这些松子的 2/3，已经装完了（　）袋。</div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 14">
+    <h1>题 14</h1>
+    <div class="content">
+      <div class="answer-line">答案：100 袋</div>
+      <div class="line">已装完的质量：60×2/3 = 40（千克）。</div>
+      <div class="line">袋数：40÷2/5 = 40×5/2 = 100（袋）。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 15">
+    <h1>题 15</h1>
+    <div class="content">
+      <div class="line stem">计算下面各题，能简算的要简算。</div>
+      <div class="opts-stack"><div class="opt">① 7/10×5/16÷21/32</div><div class="opt">② 3/4÷9/16−1/3</div><div class="opt">③ 5/9×7/8+4/9×7/8</div></div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 15">
+    <h1>题 15</h1>
+    <div class="content">
+      <div class="answer-line">答案：① 1/3　② 1　③ 7/8</div>
+      <div class="line">① 7/10×5/16×32/21 = 1/3（先化除为乘，再约分）。</div>
+      <div class="line">② 3/4×16/9−1/3 = 4/3−1/3 = 1。</div>
+      <div class="line">③ 提取公因数 7/8：(5/9+4/9)×7/8 = 1×7/8 = 7/8。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 15">
+    <h1>题 15</h1>
+    <div class="content">
+      <div class="line stem">计算下面各题，能简算的要简算。</div>
+      <div class="opts-stack"><div class="opt">④ 24×(3/8+5/6)</div><div class="opt">⑤ 5/7×15×42/25</div><div class="opt">⑥ 27/40÷9/5÷21/32</div></div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 15">
+    <h1>题 15</h1>
+    <div class="content">
+      <div class="answer-line">答案：④ 29　⑤ 18　⑥ 4/7</div>
+      <div class="line">④ 24×3/8+24×5/6 = 9+20 = 29（用乘法分配律）。</div>
+      <div class="line">⑤ 5/7×42/25×15 = 6/5×15 = 18（先约分）。</div>
+      <div class="line">⑥ 27/40×5/9×32/21 = 3/8×32/21 = 4/7。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 16">
+    <h1>题 16</h1>
+    <div class="content">
+      <div class="line stem">脱式计算。（能简算的要简算）</div>
+      <div class="opts-stack"><div class="opt">① 3/5÷6÷1/15</div><div class="opt">② (3/5+1/6−1/3)×30</div><div class="opt">③ 5/7×3/8+2/7×3/8</div></div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 16">
+    <h1>题 16</h1>
+    <div class="content">
+      <div class="answer-line">答案：① 3/2　② 13　③ 3/8</div>
+      <div class="line">① 3/5×1/6×15 = 3/2。</div>
+      <div class="line">② 用分配律：3/5×30 + 1/6×30 − 1/3×30 = 18+5−10 = 13。</div>
+      <div class="line">③ (5/7+2/7)×3/8 = 1×3/8 = 3/8。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 16">
+    <h1>题 16</h1>
+    <div class="content">
+      <div class="line stem">脱式计算。（能简算的要简算）</div>
+      <div class="opts-stack"><div class="opt">④ (7/12−4/15+1/2)×60</div><div class="opt">⑤ 9/14÷(4/7−3/5÷7/5)</div></div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 16">
+    <h1>题 16</h1>
+    <div class="content">
+      <div class="answer-line">答案：④ 49　⑤ 9/2</div>
+      <div class="line">④ 7/12×60−4/15×60+1/2×60 = 35−16+30 = 49（用分配律）。</div>
+      <div class="line">⑤ 3/5÷7/5 = 3/7；4/7−3/7 = 1/7；9/14÷1/7 = 9/2。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 17">
+    <h1>题 17</h1>
+    <div class="content">
+      <div class="line stem">林姐姐给陇上村开直播售山药。前天陇上村接到了 64 个订单，昨天接到的订单是前天的 7/8，今天接到的订单比昨天多 2/7，今天接到了多少个订单？</div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 17">
+    <h1>题 17</h1>
+    <div class="content">
+      <div class="answer-line">答案：72 个</div>
+      <div class="line">昨天：64×7/8 = 56（个）。</div>
+      <div class="line">今天：56×(1+2/7) = 56×9/7 = 72（个）。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 18">
+    <h1>题 18</h1>
+    <div class="content">
+      <div class="line stem">果园一天采摘苹果 240 筐，采摘的梨比苹果少 1/8，这个果园这一天采摘的梨有多少筐？</div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 18">
+    <h1>题 18</h1>
+    <div class="content">
+      <div class="answer-line">答案：210 筐</div>
+      <div class="line">梨对应分率：1−1/8 = 7/8。</div>
+      <div class="line">梨：240×7/8 = 210（筐）。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 19">
+    <h1>题 19</h1>
+    <div class="content">
+      <div class="line stem">"双十一"期间，某网店对一款原价 250 元的运动鞋这样促销：先把价格提高 1/5，再在提价后的价格基础上降价 1/5 出售。现在这双运动鞋的售价是多少元？</div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 19">
+    <h1>题 19</h1>
+    <div class="content">
+      <div class="answer-line">答案：240 元</div>
+      <div class="line">提价后：250×(1+1/5) = 250×6/5 = 300（元），此时单位“1”仍是原价。</div>
+      <div class="line">降价后：300×(1−1/5) = 300×4/5 = 240（元），此时单位“1”变成提价后的 300 元。</div>
+      <div class="line">易错提醒：两次单位“1”不同，"提1/5"再"降1/5"并不会回到原价。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 20">
+    <h1>题 20</h1>
+    <div class="content">
+      <div class="line stem">六（1）班有 45 名学生，其中 2/5 的学生参加校运动会的各项比赛，其余的学生组成啦啦队。六（1）班有多少名啦啦队队员？</div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 20">
+    <h1>题 20</h1>
+    <div class="content">
+      <div class="answer-line">答案：27 名</div>
+      <div class="line">啦啦队占全班：1−2/5 = 3/5。</div>
+      <div class="line">啦啦队人数：45×3/5 = 27（名）。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 21">
+    <h1>题 21</h1>
+    <div class="content">
+      <div class="line stem">文昌菠萝蜜大丰收。一个果农摘了 480 千克菠萝蜜，第一天运走了总量的 1/3，第二天运走了总量的 1/4，还剩多少千克没有运走？</div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 21">
+    <h1>题 21</h1>
+    <div class="content">
+      <div class="answer-line">答案：200 千克</div>
+      <div class="line">两天运走的分率都以"总量"为单位“1”，可直接相加减。</div>
+      <div class="line">剩余分率：1−1/3−1/4 = 5/12。</div>
+      <div class="line">剩余质量：480×5/12 = 200（千克）。</div>
+    </div>
+  </section>
+  <section class="slide" data-title="题 22">
+    <h1>题 22</h1>
+    <div class="content">
+      <div class="line stem">有两个粮仓，从甲仓中取出它的 1/6，从乙仓中取出它的 3/8，剩下的粮食，甲仓是乙仓的 4 倍。甲仓中原有粮食 480 吨，问乙仓中原有粮食多少吨？</div>
+    </div>
+    <div class="actions"><button type="button" class="in-slide-btn">查看答案</button></div>
+  </section>
+  <section class="slide analysis" data-title="题 22">
+    <h1>题 22</h1>
+    <div class="content">
+      <div class="answer-line">答案：160 吨</div>
+      <div class="line">甲仓剩下：480×(1−1/6) = 480×5/6 = 400（吨）。</div>
+      <div class="line">乙仓剩下：400÷4 = 100（吨）。</div>
+      <div class="line">乙仓原有：100÷(1−3/8) = 100÷5/8 = 100×8/5 = 160（吨）。</div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <span class="page-num" id="pageNum">1 / 73</span>
+    <button type="button" id="btnPrev">上一页</button>
+    <button type="button" id="btnNext">下一页</button>
+    <button type="button" id="btnFullscreen">全屏</button>
+    <button type="button" class="btn-secondary" id="btnTeacher">教师备注</button>
+  </div>
+
+  <div class="teacher-note-drawer" id="teacherNotes" aria-hidden="true">
+    <p><strong>课标依据</strong></p>
+    
+    <strong>引用自《义务教育数学课程标准（2022年版2025年修订）》</strong>（第三学段"数与运算""数量关系"相关要求，经检索核实原文表述）：
+    <p>① "能进行简单的小数、分数四则运算和混合运算，感悟运算的一致性，发展运算能力和推理意识。"</p>
+    <p>② "能运用常见的数量关系解决实际问题，能合理解释结果的实际意义，逐步形成模型意识和几何直观，提高解决问题的能力。"</p>
+    <p style="margin-bottom:0;color:var(--muted);font-size:14px">说明：只引用核实到的课标要求表述，不标注未经官方确认的条目编号。</p>
+  
+    <p><strong>考点清单</strong></p>
+    <table>
+    <thead><tr><th style="width:20%">高频考点</th><th style="width:40%">常见考法 / 命题措辞</th><th style="width:16%">对应题号</th><th style="width:24%">破题关键</th></tr></thead>
+    <tbody>
+      <tr><td>分数平均分的图形表征</td><td>四幅图辨"能否表示 <span class="frac"><span>6</span><span>7</span></span>÷3"；线段图、面积图、点阵图</td><td>1</td><td>看清平均分的对象是"<span class="frac"><span>6</span><span>7</span></span>"而不是单位"1"</td></tr>
+      <tr><td>锯木头 / 归一问题</td><td>锯成 3 段与 9 段的时间；光速、耗油量</td><td>2、6、12、17</td><td>先求"每 1 份/每 1 单位"的量，注意段数−1</td></tr>
+      <tr><td>分数除法大小比较</td><td>a 是非 0 自然数，比较 a×、a÷ 各式结果</td><td>3、4</td><td>除数与 1 比；可用赋值法 a=1 快速验证</td></tr>
+      <tr><td>数轴与分数除法意义</td><td>1÷<span class="frac"><span>2</span><span>3</span></span> 在数轴上的对应点</td><td>5</td><td>先算出结果 <span class="frac"><span>3</span><span>2</span></span>，再看落在哪一段</td></tr>
+      <tr><td>已知几分之几求单位"1"</td><td>"是……的"嵌套；算式含义辨析</td><td>7、8、13、22</td><td>对应量 ÷ 对应分率；用倒推法</td></tr>
+      <tr><td>连续求一个数的几分之几</td><td>花木数量、弹跳高度、集章活动</td><td>9、10、11</td><td>逐层确认单位"1"，连续相乘</td></tr>
+      <tr><td>分数四则混合与简算</td><td>"能简算的要简算""脱式计算"</td><td>15、16</td><td>化除为乘、先约分、提取公因数</td></tr>
+      <tr><td>比多（少）几分之几</td><td>订单、果蔬、促销提价降价</td><td>17、18、19</td><td>乘 (1±分率)，注意两次单位"1"是否相同</td></tr>
+      <tr><td>总量与剩余分率</td><td>啦啦队、运走物资、粮仓倍数逆推</td><td>20、21、22</td><td>1−各分率，或先求剩余再除以对应分率</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var current = 0;
+  var pageNum = document.getElementById('pageNum');
+  var notes = document.getElementById('teacherNotes');
+  function go(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, i) { s.classList.toggle('active', i === current); });
+    pageNum.textContent = (current + 1) + ' / ' + slides.length;
+  }
+  document.getElementById('btnPrev').addEventListener('click', function () { go(current - 1); });
+  document.getElementById('btnNext').addEventListener('click', function () { go(current + 1); });
+  document.querySelectorAll('.in-slide-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var s = b.closest('.slide');
+      go(slides.indexOf(s) + 1);
+    });
+  });
+  document.getElementById('btnFullscreen').addEventListener('click', function () {
+    if (!document.fullscreenElement) {
+      (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)
+        .call(document.documentElement);
+    } else {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    }
+  });
+  document.getElementById('btnTeacher').addEventListener('click', function () {
+    var open = notes.classList.toggle('open');
+    notes.setAttribute('aria-hidden', open ? 'false' : 'true');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (notes.classList.contains('open')) return;
+    if (e.key === 'ArrowRight') go(current + 1);
+    if (e.key === 'ArrowLeft') go(current - 1);
+  });
+  window.goSlide = go;
+})();
+</script>
+</body>
+</html>
