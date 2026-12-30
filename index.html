@@ -181,10 +181,10 @@
       footer { border-color: #21262d; }
     }
 
-    /* 三栏布局 */
+    /* 四栏布局 */
     .columns-container {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 24px;
       margin-top: 28px;
     }
@@ -223,10 +223,19 @@
       color: #8b5cf6;
       border-bottom-color: rgba(139, 92, 246, 0.2);
     }
+    .col.bank-col .col-header {
+      color: #ea580c;
+      border-bottom-color: rgba(234, 88, 12, 0.2);
+    }
     .badge-purple {
       color: #8b5cf6;
       background: #f3e8ff;
       border: 1px solid #e9d5ff;
+    }
+    .badge-orange {
+      color: #ea580c;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
     }
     @media (prefers-color-scheme: dark) {
       .col-header {
@@ -241,10 +250,18 @@
       .col.agent-col .col-header {
         color: #a78bfa;
       }
+      .col.bank-col .col-header {
+        color: #fb923c;
+      }
       .badge-purple {
         background: #3b0764;
         border-color: #8b5cf6;
         color: #c084fc;
+      }
+      .badge-orange {
+        background: #431407;
+        border-color: #ea580c;
+        color: #fdba74;
       }
     }
   </style>
@@ -458,6 +475,31 @@
               <span class="badge badge-purple">智能体</span>
             </a>
           </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Fourth Column: Question Bank -->
+    <div class="col bank-col">
+      <h2 class="col-header">📚 题库 · Question Bank</h2>
+
+      <div class="day-group">
+        <div class="day-header today">605 / 606 · 第 1～13 次说题<span class="rel">14 份 PDF</span></div>
+        <ul class="day-items">
+          <li><a href="question-bank/shuoti-01.pdf" target="_blank"><span>第 1 次说题 · SOP</span><span class="badge badge-orange">PDF</span></a></li>
+          <li><a href="question-bank/shuoti-02.pdf" target="_blank"><span>第 2 次说题 · SOP</span><span class="badge badge-orange">PDF</span></a></li>
+          <li><a href="question-bank/shuoti-03.pdf" target="_blank"><span>第 3 次说题 · SOP</span><span class="badge badge-orange">PDF</span></a></li>
+          <li><a href="question-bank/shuoti-04.pdf" target="_blank"><span>第 4 次说题 · SOP（容易理解版）</span><span class="badge badge-orange">PDF</span></a></li>
+          <li><a href="question-bank/shuoti-04-pro.pdf" target="_blank"><span>第 4 次说题 · SOP（专业术语版）</span><span class="badge badge-orange">PDF</span></a></li>
+          <li><a href="question-bank/shuoti-05.pdf" target="_blank"><span>第 5 次说题 · SOP</span><span class="badge badge-orange">PDF</span></a></li>
+          <li><a href="question-bank/shuoti-06.pdf" target="_blank"><span>第 6 次说题 · SOP</span><span class="badge badge-orange">PDF</span></a></li>
+          <li><a href="question-bank/shuoti-07.pdf" target="_blank"><span>第 7 次说题 · SOP</span><span class="badge badge-orange">PDF</span></a></li>
+          <li><a href="question-bank/shuoti-08.pdf" target="_blank"><span>第 8 次说题 · 卡车运输比例问题</span><span class="badge badge-orange">PDF</span></a></li>
+          <li><a href="question-bank/shuoti-09.pdf" target="_blank"><span>第 9 次说题 · 水面波纹问题</span><span class="badge badge-orange">PDF</span></a></li>
+          <li><a href="question-bank/shuoti-10.pdf" target="_blank"><span>第 10 次说题 · SOP</span><span class="badge badge-orange">PDF</span></a></li>
+          <li><a href="question-bank/shuoti-11.pdf" target="_blank"><span>第 11 次说题 · 飞机托运行李费用问题</span><span class="badge badge-orange">PDF</span></a></li>
+          <li><a href="question-bank/shuoti-12.pdf" target="_blank"><span>第 12 次说题 · 路口车流量信号灯问题</span><span class="badge badge-orange">PDF</span></a></li>
+          <li><a href="question-bank/shuoti-13.pdf" target="_blank"><span>第 13 次说题 · 春节主题 PBL 综合题</span><span class="badge badge-orange">PDF</span></a></li>
         </ul>
       </div>
     </div>
